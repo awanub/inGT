@@ -694,12 +694,14 @@ main {
         gap: 40px;
     }
 
+    /* RULETA ARRIBA */
     .roulette-section {
-        order: 2;
+        order: 1;
     }
 
+    /* FLASHCARD ABAJO */
     .card-section {
-        order: 1;
+        order: 2;
     }
 
     .flashcard {
