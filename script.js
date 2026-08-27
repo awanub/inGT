@@ -2,23 +2,12 @@
    inGT · SISTEMA DE FLASHCARDS
 ========================================= */
 
-
-/* =========================================
-   VARIABLES
-========================================= */
-
 let currentIndex = -1;
-
 let seenCards = new Set();
-
 let difficultCards = new Set();
-
 let currentCategory = "Todas";
-
 let rotation = 0;
-
 let spinning = false;
-
 let difficultMode = false;
 
 
@@ -26,57 +15,33 @@ let difficultMode = false;
    ELEMENTOS
 ========================================= */
 
-const flashcard =
-    document.getElementById("flashcard");
+const flashcard = document.getElementById("flashcard");
+const question = document.getElementById("question");
+const answer = document.getElementById("answer");
+const category = document.getElementById("cardCategory");
 
-const question =
-    document.getElementById("question");
+const wheel = document.getElementById("wheel");
+const spinButton = document.getElementById("spinButton");
 
-const answer =
-    document.getElementById("answer");
+const nextButton = document.getElementById("nextButton");
+const previousButton = document.getElementById("previousButton");
 
-const category =
-    document.getElementById("cardCategory");
+const knownButton = document.getElementById("knownButton");
+const hardButton = document.getElementById("hardButton");
 
-const wheel =
-    document.getElementById("wheel");
+const progress = document.getElementById("progress");
+const progressText = document.getElementById("progressText");
+const difficultText = document.getElementById("difficultText");
 
-const spinButton =
-    document.getElementById("spinButton");
-
-const nextButton =
-    document.getElementById("nextButton");
-
-const previousButton =
-    document.getElementById("previousButton");
-
-const knownButton =
-    document.getElementById("knownButton");
-
-const hardButton =
-    document.getElementById("hardButton");
-
-const progress =
-    document.getElementById("progress");
-
-const progressText =
-    document.getElementById("progressText");
-
-const difficultText =
-    document.getElementById("difficultText");
-
-const difficultButton =
-    document.getElementById("difficultButton");
-
-const difficultCount =
-    document.getElementById("difficultCount");
+const difficultButton = document.getElementById("difficultButton");
+const difficultCount = document.getElementById("difficultCount");
 
 const categoryButtons =
     document.querySelectorAll(".category");
 
 
 /* =========================================
-   OBTENER TARJETAS DISPONIBLES
+   TARJETAS DISPONIBLES
 ========================================= */
 
 function getAvailableCards() {
@@ -122,11 +87,6 @@ function getRandomCard() {
 
     if (available.length === 0) {
 
-        /*
-        Si ya viste todas las tarjetas
-        disponibles, reiniciamos el recorrido.
-        */
-
         seenCards.clear();
 
         available =
@@ -136,9 +96,7 @@ function getRandomCard() {
 
 
     if (available.length === 0) {
-
         return -1;
-
     }
 
 
@@ -159,7 +117,10 @@ function getRandomCard() {
 
 function showCard(index) {
 
-    if (index < 0 || index >= flashcards.length) {
+    if (
+        index < 0 ||
+        index >= flashcards.length
+    ) {
         return;
     }
 
@@ -260,9 +221,7 @@ function nextCard() {
 
 
     if (nextIndex !== -1) {
-
         showCard(nextIndex);
-
     }
 
 }
@@ -283,28 +242,17 @@ function previousCard() {
         currentIndex - 1;
 
 
-    /*
-    Buscamos hacia atrás una tarjeta
-    que pertenezca a la categoría actual.
-    */
-
     while (
         previousIndex >= 0 &&
-        (
-            currentCategory !== "Todas" &&
-            flashcards[previousIndex].category !== currentCategory
-        )
+        currentCategory !== "Todas" &&
+        flashcards[previousIndex].category !==
+            currentCategory
     ) {
 
         previousIndex--;
 
     }
 
-
-    /*
-    Si llegamos al principio,
-    buscamos desde el final.
-    */
 
     if (previousIndex < 0) {
 
@@ -316,7 +264,8 @@ function previousCard() {
 
             while (
                 previousIndex >= 0 &&
-                flashcards[previousIndex].category !== currentCategory
+                flashcards[previousIndex].category !==
+                    currentCategory
             ) {
 
                 previousIndex--;
@@ -329,9 +278,7 @@ function previousCard() {
 
 
     if (previousIndex >= 0) {
-
         showCard(previousIndex);
-
     }
 
 }
@@ -354,7 +301,7 @@ flashcard.addEventListener(
 
 
 /* =========================================
-   GIRAR RULETA
+   BOTÓN RULETA
 ========================================= */
 
 spinButton.addEventListener(
@@ -370,7 +317,7 @@ spinButton.addEventListener(
 
 
 /* =========================================
-   SIGUIENTE
+   BOTÓN SIGUIENTE
 ========================================= */
 
 nextButton.addEventListener(
@@ -386,7 +333,7 @@ nextButton.addEventListener(
 
 
 /* =========================================
-   ANTERIOR
+   BOTÓN ANTERIOR
 ========================================= */
 
 previousButton.addEventListener(
@@ -630,7 +577,7 @@ categoryButtons.forEach(button => {
 
 
 /* =========================================
-   CONTADOR DIFÍCILES
+   CONTADORES
 ========================================= */
 
 function updateDifficultCount() {
@@ -652,7 +599,6 @@ function updateDifficultCount() {
 function updateProgress() {
 
     let totalCards;
-
     let seen;
 
 
@@ -743,194 +689,308 @@ function updateProgress() {
 
 
 /* =========================================
-   INICIO
-========================================= */
-
-updateProgress();
-
-updateDifficultCount();
-/* =========================================
    ⚡ MODO ÚLTIMO DEDO
 ========================================= */
 
 const fingerGameButton =
-    document.getElementById("fingerGameButton");
+    document.getElementById(
+        "fingerGameButton"
+    );
 
 const fingerGame =
-    document.getElementById("fingerGame");
+    document.getElementById(
+        "fingerGame"
+    );
 
 const closeFingerGame =
-    document.getElementById("closeFingerGame");
+    document.getElementById(
+        "closeFingerGame"
+    );
 
 const fingerArena =
-    document.getElementById("fingerArena");
+    document.getElementById(
+        "fingerArena"
+    );
 
 const fingerCount =
-    document.getElementById("fingerCount");
+    document.getElementById(
+        "fingerCount"
+    );
 
 const fingerGameMessage =
-    document.getElementById("fingerGameMessage");
+    document.getElementById(
+        "fingerGameMessage"
+    );
 
 const newFingerRound =
-    document.getElementById("newFingerRound");
+    document.getElementById(
+        "newFingerRound"
+    );
 
-let activeFingers = new Map();
+
+let activeFingers =
+    new Map();
 
 let fingerTimer = null;
 
-let fingerGameFinished = false;
+let fingerGameFinished =
+    false;
 
 
-/* Abrir juego */
+/* =========================================
+   ABRIR JUEGO
+========================================= */
 
-fingerGameButton.addEventListener("click", () => {
+fingerGameButton.addEventListener(
+    "click",
+    () => {
 
-    fingerGame.classList.add("active");
+        fingerGame.classList.add(
+            "active"
+        );
 
-    resetFingerGame();
+        resetFingerGame();
 
-});
-
-
-/* Cerrar juego */
-
-closeFingerGame.addEventListener("click", () => {
-
-    fingerGame.classList.remove("active");
-
-    activeFingers.clear();
-
-});
+    }
+);
 
 
-/* Nueva ronda */
+/* =========================================
+   CERRAR JUEGO
+========================================= */
 
-newFingerRound.addEventListener("click", () => {
+closeFingerGame.addEventListener(
+    "click",
+    () => {
 
-    resetFingerGame();
+        fingerGame.classList.remove(
+            "active"
+        );
 
-});
+        activeFingers.clear();
+
+    }
+);
 
 
-/* Reiniciar */
+/* =========================================
+   NUEVA RONDA
+========================================= */
+
+newFingerRound.addEventListener(
+    "click",
+    () => {
+
+        resetFingerGame();
+
+    }
+);
+
+
+/* =========================================
+   REINICIAR JUEGO
+========================================= */
 
 function resetFingerGame() {
 
     activeFingers.clear();
 
-    fingerGameFinished = false;
+    fingerGameFinished =
+        false;
 
-    clearTimeout(fingerTimer);
+    clearTimeout(
+        fingerTimer
+    );
+
 
     fingerArena
-        .querySelectorAll(".finger-dot")
-        .forEach(dot => dot.remove());
+        .querySelectorAll(
+            ".finger-dot"
+        )
+        .forEach(
+            dot => dot.remove()
+        );
 
-    fingerCount.textContent = "0 / 2";
+
+    const oldCard =
+        document.getElementById(
+            "fingerQuestionCard"
+        );
+
+
+    if (oldCard) {
+        oldCard.remove();
+    }
+
+
+    fingerCount.textContent =
+        "0 / 2";
+
 
     fingerGameMessage.textContent =
         "Pongan ambos un dedo sobre la pantalla";
 
-    newFingerRound.style.display = "none";
+
+    newFingerRound.style.display =
+        "none";
 
 }
 
 
-/* Cuando toca la pantalla */
+/* =========================================
+   TOCAR LA PANTALLA
+========================================= */
 
-fingerArena.addEventListener("pointerdown", event => {
+fingerArena.addEventListener(
+    "pointerdown",
+    event => {
 
-    if (fingerGameFinished) {
-        return;
-    }
-
-    if (activeFingers.size >= 2) {
-        return;
-    }
-
-
-    activeFingers.set(
-        event.pointerId,
-        event
-    );
+        if (fingerGameFinished) {
+            return;
+        }
 
 
-    const dot =
-    document.createElement("div");
-
-dot.className = "finger-dot";
-const playerNumber = activeFingers.size;
-
-dot.textContent = `👆 JUGADOR ${playerNumber}`;
-
-const rect =
-    fingerArena.getBoundingClientRect();
-
-    dot.style.left =
-        `${event.clientX - rect.left}px`;
-
-    dot.style.top =
-        `${event.clientY - rect.top}px`;
-
-    dot.dataset.pointer =
-        event.pointerId;
-
-    fingerArena.appendChild(dot);
+        if (activeFingers.size >= 2) {
+            return;
+        }
 
 
-    fingerCount.textContent =
-        `${activeFingers.size} / 2`;
+        /*
+        Guardamos el dedo.
+        El primero será Jugador 1.
+        El segundo será Jugador 2.
+        */
 
+        activeFingers.set(
+            event.pointerId,
+            {
+                player:
+                    activeFingers.size + 1,
 
-    if (activeFingers.size === 2) {
+                x:
+                    event.clientX,
 
-        fingerGameMessage.textContent =
-            "¡Ambos están listos! 👀";
-
-        fingerTimer =
-            setTimeout(() => {
-
-                chooseFingerLoser();
-
-            }, 700);
-
-    }
-
-});
-
-
-/* Cuando levanta el dedo */
-
-fingerArena.addEventListener("pointerup", event => {
-
-    if (fingerGameFinished) {
-        return;
-    }
-
-    if (activeFingers.size < 2) {
-
-        activeFingers.delete(
-            event.pointerId
+                y:
+                    event.clientY
+            }
         );
 
+
+        const playerNumber =
+            activeFingers.size;
+
+
         const dot =
-            fingerArena.querySelector(
-                `[data-pointer="${event.pointerId}"]`
+            document.createElement(
+                "div"
             );
 
-        if (dot) {
-            dot.remove();
-        }
+
+        dot.className =
+            "finger-dot";
+
+
+        dot.textContent =
+            `👆 JUGADOR ${playerNumber}`;
+
+
+        const rect =
+            fingerArena.getBoundingClientRect();
+
+
+        dot.style.left =
+            `${event.clientX - rect.left}px`;
+
+
+        dot.style.top =
+            `${event.clientY - rect.top}px`;
+
+
+        dot.dataset.pointer =
+            event.pointerId;
+
+
+        fingerArena.appendChild(
+            dot
+        );
+
 
         fingerCount.textContent =
             `${activeFingers.size} / 2`;
 
+
+        /*
+        Cuando están los dos dedos,
+        hacemos el sorteo.
+        */
+
+        if (activeFingers.size === 2) {
+
+            fingerGameMessage.textContent =
+                "🎲 ¡SORTEANDO!";
+
+
+            fingerTimer =
+                setTimeout(
+                    chooseFingerLoser,
+                    900
+                );
+
+        }
+
     }
+);
 
-});
+
+/* =========================================
+   LEVANTAR DEDO
+========================================= */
+
+fingerArena.addEventListener(
+    "pointerup",
+    event => {
+
+        if (fingerGameFinished) {
+            return;
+        }
 
 
-/* Elegir perdedor */
+        /*
+        Una vez que están los dos dedos
+        no permitimos que uno se quite
+        antes del sorteo.
+        */
+
+        if (activeFingers.size < 2) {
+
+            activeFingers.delete(
+                event.pointerId
+            );
+
+
+            const dot =
+                fingerArena.querySelector(
+                    `[data-pointer="${event.pointerId}"]`
+                );
+
+
+            if (dot) {
+                dot.remove();
+            }
+
+
+            fingerCount.textContent =
+                `${activeFingers.size} / 2`;
+
+        }
+
+    }
+);
+
+
+/* =========================================
+   ELEGIR PERDEDOR
+========================================= */
 
 function chooseFingerLoser() {
 
@@ -938,92 +998,157 @@ function chooseFingerLoser() {
         return;
     }
 
-    fingerGameFinished = true;
 
-    const fingers = [...activeFingers.entries()];
+    fingerGameFinished =
+        true;
 
-    // Elegir aleatoriamente quién pierde
-    const loserPosition = Math.floor(Math.random() * 2);
 
-    // Marcar cada jugador
-    fingers.forEach((finger, index) => {
+    const fingers =
+        [...activeFingers.entries()];
 
-        const dot = fingerArena.querySelector(
-            `[data-pointer="${finger[0]}"]`
+
+    /*
+    0 = Jugador 1
+    1 = Jugador 2
+
+    Math.random() hace que cualquiera
+    pueda perder.
+    */
+
+    const loserPosition =
+        Math.floor(
+            Math.random() * 2
         );
 
-        if (!dot) return;
 
-        if (index === loserPosition) {
+    const loserPlayer =
+        loserPosition + 1;
 
-            dot.textContent = `💀 JUGADOR ${index + 1} PIERDE`;
 
-            dot.classList.add("loser-dot");
+    /*
+    Marcar visualmente
+    */
 
-        } else {
+    fingers.forEach(
+        (finger, index) => {
 
-            dot.textContent = `✓ JUGADOR ${index + 1} SE SALVÓ`;
+            const dot =
+                fingerArena.querySelector(
+                    `[data-pointer="${finger[0]}"]`
+                );
 
-            dot.classList.add("winner-dot");
+
+            if (!dot) {
+                return;
+            }
+
+
+            if (
+                index === loserPosition
+            ) {
+
+                dot.textContent =
+                    `💀 JUGADOR ${index + 1} PIERDE`;
+
+                dot.classList.add(
+                    "loser-dot"
+                );
+
+            } else {
+
+                dot.textContent =
+                    `✓ JUGADOR ${index + 1} SE SALVÓ`;
+
+                dot.classList.add(
+                    "winner-dot"
+                );
+
+            }
 
         }
+    );
 
-    });
 
-    // Mensaje
+    /*
+    Mensaje grande
+    */
+
     fingerGameMessage.innerHTML =
-        `💀 <strong>JUGADOR ${loserPosition + 1} PIERDE</strong>`;
+        `💀 <strong>JUGADOR ${loserPlayer} PIERDE</strong>`;
+
 
     fingerCount.textContent =
         "Te toca responder";
 
 
-    // =====================================
-    // ELEGIR PREGUNTA
-    // =====================================
+    /*
+    =====================================
+    ELEGIR FLASHCARD
+    =====================================
+    */
 
-    const availableCards = flashcards.filter(card => {
+    const availableCards =
+        flashcards.filter(
+            card => {
 
-        return (
-            currentCategory === "Todas" ||
-            card.category === currentCategory
+                return (
+                    currentCategory === "Todas" ||
+                    card.category === currentCategory
+                );
+
+            }
         );
 
-    });
 
+    if (
+        availableCards.length === 0
+    ) {
 
-    if (availableCards.length === 0) {
         return;
+
     }
 
 
     const randomCard =
         availableCards[
             Math.floor(
-                Math.random() * availableCards.length
+                Math.random() *
+                availableCards.length
             )
         ];
 
 
-    // =====================================
-    // CREAR FLASHCARD
-    // =====================================
+    /*
+    =====================================
+    CREAR FLASHCARD
+    =====================================
+    */
 
     let gameCard =
-        document.getElementById("fingerQuestionCard");
+        document.getElementById(
+            "fingerQuestionCard"
+        );
 
 
     if (!gameCard) {
 
         gameCard =
-            document.createElement("div");
+            document.createElement(
+                "div"
+            );
+
 
         gameCard.id =
             "fingerQuestionCard";
 
-        fingerGame.querySelector(
-            ".finger-game-box"
-        ).appendChild(gameCard);
+
+        fingerGame
+            .querySelector(
+                ".finger-game-box"
+            )
+            .appendChild(
+                gameCard
+            );
 
     }
 
@@ -1063,10 +1188,17 @@ function chooseFingerLoser() {
         "block";
 
 
+    /*
+    =====================================
+    BOTÓN VER RESPUESTA
+    =====================================
+    */
+
     const showAnswer =
         document.getElementById(
             "fingerShowAnswer"
         );
+
 
     const cardAnswer =
         document.getElementById(
@@ -1078,7 +1210,10 @@ function chooseFingerLoser() {
         "click",
         () => {
 
-            cardAnswer.classList.add("show");
+            cardAnswer.classList.add(
+                "show"
+            );
+
 
             showAnswer.style.display =
                 "none";
@@ -1091,3 +1226,12 @@ function chooseFingerLoser() {
         "block";
 
 }
+
+
+/* =========================================
+   INICIO
+========================================= */
+
+updateProgress();
+
+updateDifficultCount();
