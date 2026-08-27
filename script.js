@@ -164,12 +164,15 @@ function showCard(index) {
         selectedCard.answer;
         const cardNumber = index + 1;
 
-if (cardImages[cardNumber]) {
-    cardImage.src = cardImages[cardNumber];
+const imageFile = cardImages[cardNumber];
+
+if (imageFile) {
+    cardImage.src = imageFile;
     cardImage.alt = `Imagen explicativa de la tarjeta ${cardNumber}`;
     cardImage.style.display = "block";
 } else {
     cardImage.src = "";
+    cardImage.alt = "";
     cardImage.style.display = "none";
 }
 
