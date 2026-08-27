@@ -92,15 +92,12 @@ function getAvailableCards() {
                 currentCategory === "Todas" ||
                 item.card.category === currentCategory;
 
-
             const matchesDifficulty =
                 !difficultMode ||
                 difficultCards.has(item.index);
 
-
             const notSeen =
                 !seenCards.has(item.index);
-
 
             return (
                 matchesCategory &&
@@ -124,6 +121,11 @@ function getRandomCard() {
 
 
     if (available.length === 0) {
+
+        /*
+        Si ya viste todas las tarjetas
+        disponibles, reiniciamos el recorrido.
+        */
 
         seenCards.clear();
 
@@ -157,7 +159,7 @@ function getRandomCard() {
 
 function showCard(index) {
 
-    if (index < 0) {
+    if (index < 0 || index >= flashcards.length) {
         return;
     }
 
@@ -281,15 +283,56 @@ function previousCard() {
         currentIndex - 1;
 
 
+    /*
+    Buscamos hacia atrás una tarjeta
+    que pertenezca a la categoría actual.
+    */
+
+    while (
+        previousIndex >= 0 &&
+        (
+            currentCategory !== "Todas" &&
+            flashcards[previousIndex].category !== currentCategory
+        )
+    ) {
+
+        previousIndex--;
+
+    }
+
+
+    /*
+    Si llegamos al principio,
+    buscamos desde el final.
+    */
+
     if (previousIndex < 0) {
 
         previousIndex =
             flashcards.length - 1;
 
+
+        if (currentCategory !== "Todas") {
+
+            while (
+                previousIndex >= 0 &&
+                flashcards[previousIndex].category !== currentCategory
+            ) {
+
+                previousIndex--;
+
+            }
+
+        }
+
     }
 
 
-    showCard(previousIndex);
+    if (previousIndex >= 0) {
+
+        showCard(previousIndex);
+
+    }
 
 }
 
@@ -556,7 +599,6 @@ categoryButtons.forEach(button => {
 
             seenCards.clear();
 
-
             currentIndex = -1;
 
 
@@ -621,9 +663,12 @@ function updateProgress() {
                 index => {
 
                     return (
-                        currentCategory === "Todas" ||
-                        flashcards[index].category ===
-                            currentCategory
+                        flashcards[index] &&
+                        (
+                            currentCategory === "Todas" ||
+                            flashcards[index].category ===
+                                currentCategory
+                        )
                     );
 
                 }
@@ -636,6 +681,7 @@ function updateProgress() {
 
                     return (
                         difficultCards.has(index) &&
+                        flashcards[index] &&
                         (
                             currentCategory === "Todas" ||
                             flashcards[index].category ===
@@ -645,6 +691,7 @@ function updateProgress() {
 
                 }
             ).length;
+
 
     } else {
 
@@ -663,9 +710,12 @@ function updateProgress() {
             [...seenCards].filter(index => {
 
                 return (
-                    currentCategory === "Todas" ||
-                    flashcards[index].category ===
-                        currentCategory
+                    flashcards[index] &&
+                    (
+                        currentCategory === "Todas" ||
+                        flashcards[index].category ===
+                            currentCategory
+                    )
                 );
 
             }).length;
@@ -688,5 +738,277 @@ function updateProgress() {
 
 
     updateDifficultCount();
+
+}
+
+
+/* =========================================
+   INICIO
+========================================= */
+
+updateProgress();
+
+updateDifficultCount();
+/* =========================================
+   ⚡ MODO ÚLTIMO DEDO
+========================================= */
+
+const fingerGameButton =
+    document.getElementById("fingerGameButton");
+
+const fingerGame =
+    document.getElementById("fingerGame");
+
+const closeFingerGame =
+    document.getElementById("closeFingerGame");
+
+const fingerArena =
+    document.getElementById("fingerArena");
+
+const fingerCount =
+    document.getElementById("fingerCount");
+
+const fingerGameMessage =
+    document.getElementById("fingerGameMessage");
+
+const newFingerRound =
+    document.getElementById("newFingerRound");
+
+let activeFingers = new Map();
+
+let fingerTimer = null;
+
+let fingerGameFinished = false;
+
+
+/* Abrir juego */
+
+fingerGameButton.addEventListener("click", () => {
+
+    fingerGame.classList.add("active");
+
+    resetFingerGame();
+
+});
+
+
+/* Cerrar juego */
+
+closeFingerGame.addEventListener("click", () => {
+
+    fingerGame.classList.remove("active");
+
+    activeFingers.clear();
+
+});
+
+
+/* Nueva ronda */
+
+newFingerRound.addEventListener("click", () => {
+
+    resetFingerGame();
+
+});
+
+
+/* Reiniciar */
+
+function resetFingerGame() {
+
+    activeFingers.clear();
+
+    fingerGameFinished = false;
+
+    clearTimeout(fingerTimer);
+
+    fingerArena
+        .querySelectorAll(".finger-dot")
+        .forEach(dot => dot.remove());
+
+    fingerCount.textContent = "0 / 2";
+
+    fingerGameMessage.textContent =
+        "Pongan ambos un dedo sobre la pantalla";
+
+    newFingerRound.style.display = "none";
+
+}
+
+
+/* Cuando toca la pantalla */
+
+fingerArena.addEventListener("pointerdown", event => {
+
+    if (fingerGameFinished) {
+        return;
+    }
+
+    if (activeFingers.size >= 2) {
+        return;
+    }
+
+
+    activeFingers.set(
+        event.pointerId,
+        event
+    );
+
+
+    const dot =
+        document.createElement("div");
+
+    dot.className = "finger-dot";
+
+    const rect =
+        fingerArena.getBoundingClientRect();
+
+    dot.style.left =
+        `${event.clientX - rect.left}px`;
+
+    dot.style.top =
+        `${event.clientY - rect.top}px`;
+
+    dot.dataset.pointer =
+        event.pointerId;
+
+    fingerArena.appendChild(dot);
+
+
+    fingerCount.textContent =
+        `${activeFingers.size} / 2`;
+
+
+    if (activeFingers.size === 2) {
+
+        fingerGameMessage.textContent =
+            "¡Ambos están listos! 👀";
+
+        fingerTimer =
+            setTimeout(() => {
+
+                chooseFingerLoser();
+
+            }, 700);
+
+    }
+
+});
+
+
+/* Cuando levanta el dedo */
+
+fingerArena.addEventListener("pointerup", event => {
+
+    if (fingerGameFinished) {
+        return;
+    }
+
+    if (activeFingers.size < 2) {
+
+        activeFingers.delete(
+            event.pointerId
+        );
+
+        const dot =
+            fingerArena.querySelector(
+                `[data-pointer="${event.pointerId}"]`
+            );
+
+        if (dot) {
+            dot.remove();
+        }
+
+        fingerCount.textContent =
+            `${activeFingers.size} / 2`;
+
+    }
+
+});
+
+
+/* Elegir perdedor */
+
+function chooseFingerLoser() {
+
+    if (activeFingers.size !== 2) {
+        return;
+    }
+
+
+    fingerGameFinished = true;
+
+
+    const fingers =
+        [...activeFingers.entries()];
+
+
+    const loser =
+        fingers[
+            Math.floor(
+                Math.random() * fingers.length
+            )
+        ];
+
+
+    const loserDot =
+        fingerArena.querySelector(
+            `[data-pointer="${loser[0]}"]`
+        );
+
+
+    if (loserDot) {
+
+        loserDot.style.transform =
+            "translate(-50%, -50%) scale(1.4)";
+
+    }
+
+
+    fingerGameMessage.textContent =
+        "💀 ¡PERDISTE!";
+
+    fingerCount.textContent =
+        "Te toca responder";
+
+
+    newFingerRound.style.display =
+        "block";
+
+
+    /* Elegir una pregunta */
+
+    const availableCards =
+        flashcards.filter(card => {
+
+            return (
+                currentCategory === "Todas" ||
+                card.category === currentCategory
+            );
+
+        });
+
+
+    if (availableCards.length > 0) {
+
+        const randomCard =
+            availableCards[
+                Math.floor(
+                    Math.random() *
+                    availableCards.length
+                )
+            ];
+
+
+        question.textContent =
+            randomCard.question;
+
+        answer.textContent =
+            randomCard.answer;
+
+        category.textContent =
+            randomCard.category;
+
+    }
 
 }
