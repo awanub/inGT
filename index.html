@@ -4,9 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
     <title>inGT · Ingeniería Genética</title>
-
     <link rel="stylesheet" href="style.css">
 </head>
 
@@ -82,19 +80,9 @@
                 Plantas
             </button>
 
-           <button class="category" data-category="Golden Rice">
-    Golden Rice
-</button>
-
-<button class="category" data-category="Vectores">
-    Vectores
-</button>
-
-<button class="category" data-category="Casos experimentales">
-    Casos
-</button>
-
-</section>
+            <button class="category" data-category="Golden Rice">
+                Golden Rice
+            </button>
 
         </section>
 
@@ -114,45 +102,6 @@
             </span>
 
         </button>
-        <button
-    id="fingerGameButton"
-    class="finger-game-button"
-    onclick="document.getElementById('fingerGame').classList.add('active'); resetFingerGame();"
->
-    ⚡ Último dedo
-</button>
-
-<div id="fingerGame" class="finger-game">
-
-    <div class="finger-game-box">
-
-        <button
-    id="closeFingerGame"
-    class="close-finger-game"
-    onclick="document.getElementById('fingerGame').classList.remove('active');"
->
-    ✕
-</button>
-
-        <div id="fingerGameTitle">
-            ⚡ ÚLTIMO DEDO
-        </div>
-
-        <p id="fingerGameMessage">
-            Pongan ambos un dedo sobre la pantalla
-        </p>
-
-        <div id="fingerArena">
-            <div id="fingerCount">0 / 2</div>
-        </div>
-
-        <button id="newFingerRound" class="new-finger-round">
-            🔄 Nueva ronda
-        </button>
-
-    </div>
-
-</div>
 
 
         <!-- ==============================
@@ -173,7 +122,6 @@
                     <div class="pointer">
                         ▼
                     </div>
-
 
                     <div class="wheel" id="wheel">
 
@@ -209,7 +157,6 @@
                             Aleatorio
                         </div>
 
-
                         <div class="wheel-center">
                             inGT
                         </div>
@@ -239,7 +186,6 @@
                     class="flashcard"
                     id="flashcard"
                 >
-
 
                     <!-- FRENTE -->
 
@@ -294,24 +240,19 @@
 
                         <div class="card-content">
 
-                            <p id="answer">
-                                Aquí aparecerá la respuesta.
-                            </p>
+                            <!-- AQUÍ NO HAY TEXTO DE RELLENO -->
+
+                            <p id="answer"></p>
+
+
+                            <!-- IMAGEN -->
+
                             <img
-<div class="card-content">
-
-    <p id="answer">
-        Aquí aparecerá la respuesta.
-    </p>
-
-    <img
-        id="cardImage"
-        class="card-image"
-        src=""
-        alt=""
-    >
-
-</div>
+                                id="cardImage"
+                                class="card-image"
+                                src=""
+                                alt=""
+                            >
 
                         </div>
 
