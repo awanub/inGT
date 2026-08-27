@@ -114,7 +114,11 @@
             </span>
 
         </button>
-        <button id="fingerGameButton" class="finger-game-button">
+        <button
+    id="fingerGameButton"
+    class="finger-game-button"
+    onclick="document.getElementById('fingerGame').classList.add('active'); resetFingerGame();"
+>
     ⚡ Último dedo
 </button>
 
@@ -122,9 +126,13 @@
 
     <div class="finger-game-box">
 
-        <button id="closeFingerGame" class="close-finger-game">
-            ✕
-        </button>
+        <button
+    id="closeFingerGame"
+    class="close-finger-game"
+    onclick="document.getElementById('fingerGame').classList.remove('active');"
+>
+    ✕
+</button>
 
         <div id="fingerGameTitle">
             ⚡ ÚLTIMO DEDO
