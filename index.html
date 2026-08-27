@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>inGT · Ingeniería Genética</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ==============================
+         ENCABEZADO
+    =============================== -->
+
+    <header class="navbar">
+
+        <div class="logo">
+            in<span>GT</span>
+        </div>
+
+        <div class="header-info">
+            Ingeniería Genética
+        </div>
+
+    </header>
+
+
+    <!-- ==============================
+         CONTENIDO
+    =============================== -->
+
+    <main>
+
+        <section class="welcome">
+
+            <p class="small-title">
+                PRIMERA PRUEBA
+            </p>
+
+            <h1>
+                Ingeniería Genética
+            </h1>
+
+        </section>
+
+
+        <!-- ==============================
+             CATEGORÍAS
+        =============================== -->
+
+        <section class="categories" id="categories">
+
+            <button class="category active" data-category="Todas">
+                Todas
+            </button>
+
+            <button class="category" data-category="PCR">
+                PCR
+            </button>
+
+            <button class="category" data-category="Clonamiento">
+                Clonamiento
+            </button>
+
+            <button class="category" data-category="Expresión">
+                Expresión
+            </button>
+
+            <button class="category" data-category="Transformación">
+                Transformación
+            </button>
+
+            <button class="category" data-category="Hongos">
+                Hongos
+            </button>
+
+            <button class="category" data-category="Plantas">
+                Plantas
+            </button>
+
+            <button class="category" data-category="Golden Rice">
+                Golden Rice
+            </button>
+
+        </section>
+
+
+        <!-- ==============================
+             REPASAR DIFÍCILES
+        =============================== -->
+
+        <button
+            id="difficultButton"
+            class="difficult-mode"
+        >
+            ⭐ Repasar difíciles
+
+            <span id="difficultCount">
+                0
+            </span>
+
+        </button>
+
+
+        <!-- ==============================
+             ÁREA DE ESTUDIO
+        =============================== -->
+
+        <section class="study-area">
+
+
+            <!-- ==============================
+                 RULETA
+            =============================== -->
+
+            <div class="roulette-section">
+
+                <div class="roulette">
+
+                    <div class="pointer">
+                        ▼
+                    </div>
+
+
+                    <div class="wheel" id="wheel">
+
+                        <div class="wheel-label label-1">
+                            PCR
+                        </div>
+
+                        <div class="wheel-label label-2">
+                            Clonamiento
+                        </div>
+
+                        <div class="wheel-label label-3">
+                            Expresión
+                        </div>
+
+                        <div class="wheel-label label-4">
+                            Transformación
+                        </div>
+
+                        <div class="wheel-label label-5">
+                            Hongos
+                        </div>
+
+                        <div class="wheel-label label-6">
+                            Plantas
+                        </div>
+
+                        <div class="wheel-label label-7">
+                            Golden Rice
+                        </div>
+
+                        <div class="wheel-label label-8">
+                            Aleatorio
+                        </div>
+
+
+                        <div class="wheel-center">
+                            inGT
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <button
+                    id="spinButton"
+                    class="spin-button"
+                >
+                    🎡 Girar ruleta
+                </button>
+
+            </div>
+
+
+            <!-- ==============================
+                 FLASHCARD
+            =============================== -->
+
+            <div class="card-section">
+
+                <div
+                    class="flashcard"
+                    id="flashcard"
+                >
+
+
+                    <!-- FRENTE -->
+
+                    <div class="card-face card-front">
+
+                        <div class="card-top">
+
+                            <span id="cardCategory">
+                                CONCEPTO
+                            </span>
+
+                            <span>
+                                TOCA PARA VOLTEAR
+                            </span>
+
+                        </div>
+
+
+                        <div class="card-content">
+
+                            <p>
+                                PREGUNTA
+                            </p>
+
+                            <h2 id="question">
+                                Gira la ruleta para comenzar
+                            </h2>
+
+                        </div>
+
+
+                        <small>
+                            Intenta responder antes de mirar
+                            la respuesta.
+                        </small>
+
+                    </div>
+
+
+                    <!-- REVERSO -->
+
+                    <div class="card-face card-back">
+
+                        <div class="card-top">
+
+                            <span>
+                                RESPUESTA
+                            </span>
+
+                        </div>
+
+
+                        <div class="card-content">
+
+                            <p id="answer">
+                                Aquí aparecerá la respuesta.
+                            </p>
+
+                        </div>
+
+
+                        <div class="card-actions">
+
+                            <button id="knownButton">
+                                ✓ La sabía
+                            </button>
+
+                            <button id="hardButton">
+                                ★ Me cuesta
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- ==============================
+                     CONTROLES
+                =============================== -->
+
+                <div class="card-controls">
+
+                    <button id="previousButton">
+                        ← Anterior
+                    </button>
+
+                    <button id="nextButton">
+                        Siguiente →
+                    </button>
+
+                </div>
+
+
+                <!-- ==============================
+                     PROGRESO
+                =============================== -->
+
+                <div class="progress-container">
+
+                    <div class="progress-bar">
+
+                        <div
+                            class="progress"
+                            id="progress"
+                        ></div>
+
+                    </div>
+
+
+                    <div class="progress-text">
+
+                        <span id="progressText">
+                            0 / 88
+                        </span>
+
+                        <span id="difficultText">
+                            ★ 0 difíciles
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- ==============================
+         JAVASCRIPT
+    =============================== -->
+
+    <script src="cards.js"></script>
+    <script src="script.js"></script>
+
+</body>
+
+</html>

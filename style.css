@@ -1,0 +1,845 @@
+/* =========================================
+   inGT · DISEÑO MOBILE
+========================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background: #f7f5f2;
+    color: #292827;
+    min-height: 100vh;
+}
+
+
+/* =========================================
+   NAVBAR
+========================================= */
+
+.navbar {
+
+    height: 62px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    padding: 0 18px;
+
+    background: #ffffff;
+
+    border-bottom: 1px solid #e7e3de;
+
+    position: sticky;
+
+    top: 0;
+
+    z-index: 100;
+}
+
+
+.logo {
+
+    font-size: 25px;
+
+    font-weight: 800;
+
+    letter-spacing: -1px;
+}
+
+
+.logo span {
+
+    color: #8069e8;
+}
+
+
+.header-info {
+
+    font-size: 11px;
+
+    color: #8a857f;
+}
+
+
+/* =========================================
+   CONTENIDO
+========================================= */
+
+main {
+
+    width: 100%;
+
+    padding: 0 15px 45px;
+}
+
+
+/* =========================================
+   PRESENTACIÓN
+========================================= */
+
+.welcome {
+
+    padding-top: 28px;
+
+    text-align: left;
+}
+
+
+.small-title {
+
+    font-size: 9px;
+
+    font-weight: 800;
+
+    letter-spacing: 1.5px;
+
+    color: #8069e8;
+
+    margin-bottom: 8px;
+}
+
+
+.welcome h1 {
+
+    font-size: 29px;
+
+    line-height: 1.15;
+
+    letter-spacing: -1px;
+}
+
+
+/* =========================================
+   CATEGORÍAS
+========================================= */
+
+.categories {
+
+    display: flex;
+
+    gap: 7px;
+
+    overflow-x: auto;
+
+    padding: 4px 0 10px;
+
+    margin: 20px 0;
+
+    scrollbar-width: none;
+}
+
+
+.categories::-webkit-scrollbar {
+
+    display: none;
+}
+
+
+.category {
+
+    flex-shrink: 0;
+
+    border: 1px solid #ddd8d1;
+
+    background: #ffffff;
+
+    padding: 8px 12px;
+
+    border-radius: 30px;
+
+    color: #66615c;
+
+    font-weight: 600;
+
+    font-size: 11px;
+
+    cursor: pointer;
+
+    transition: .2s;
+}
+
+
+.category:active {
+
+    transform: scale(.96);
+}
+
+
+.category.active {
+
+    background: #eeeaff;
+
+    color: #7059dc;
+
+    border-color: #d8d0ff;
+}
+
+
+/* =========================================
+   REPASAR DIFÍCILES
+========================================= */
+
+.difficult-mode {
+
+    width: 100%;
+
+    margin-bottom: 18px;
+
+    padding: 11px 15px;
+
+    border: 1px solid #e3dcd3;
+
+    border-radius: 13px;
+
+    background: #fffaf0;
+
+    color: #66583f;
+
+    font-size: 12px;
+
+    font-weight: 700;
+
+    cursor: pointer;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 8px;
+
+    transition: .2s;
+}
+
+
+.difficult-mode:active {
+
+    transform: scale(.98);
+}
+
+
+.difficult-mode.active {
+
+    background: #8069e8;
+
+    color: white;
+
+    border-color: #8069e8;
+}
+
+
+#difficultCount {
+
+    min-width: 20px;
+
+    height: 20px;
+
+    padding: 0 5px;
+
+    border-radius: 20px;
+
+    background: white;
+
+    color: #8069e8;
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 10px;
+}
+
+
+/* =========================================
+   ÁREA DE ESTUDIO
+========================================= */
+
+.study-area {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 18px;
+}
+
+
+/* =========================================
+   RULETA
+========================================= */
+
+.roulette-section {
+
+    background: #ffffff;
+
+    border: 1px solid #e4dfd8;
+
+    border-radius: 22px;
+
+    padding: 18px;
+
+    text-align: center;
+}
+
+
+.roulette {
+
+    width: 205px;
+
+    height: 205px;
+
+    margin: auto;
+
+    position: relative;
+}
+
+
+.pointer {
+
+    position: absolute;
+
+    top: -8px;
+
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    z-index: 5;
+
+    font-size: 21px;
+
+    color: #8069e8;
+}
+
+
+.wheel {
+
+    width: 100%;
+
+    height: 100%;
+
+    border-radius: 50%;
+
+    border: 6px solid #ffffff;
+
+    position: relative;
+
+    box-shadow:
+        0 8px 25px rgba(0, 0, 0, .12);
+
+    background:
+        conic-gradient(
+            #e9e2ff 0deg 45deg,
+            #e5f2ec 45deg 90deg,
+            #fff0d8 90deg 135deg,
+            #e6eef9 135deg 180deg,
+            #f8e4eb 180deg 225deg,
+            #e5f3f1 225deg 270deg,
+            #eee6ff 270deg 315deg,
+            #eaf1e7 315deg 360deg
+        );
+
+    transition:
+        transform 1.2s
+        cubic-bezier(.12, .75, .2, 1);
+}
+
+
+/* =========================================
+   TEXTO RULETA
+========================================= */
+
+.wheel-label {
+
+    position: absolute;
+
+    width: 70px;
+
+    text-align: center;
+
+    font-size: 8px;
+
+    line-height: 1.1;
+
+    font-weight: 800;
+
+    color: #4d4945;
+
+    transform: translate(-50%, -50%);
+}
+
+
+.label-1 {
+
+    top: 17%;
+
+    left: 50%;
+}
+
+
+.label-2 {
+
+    top: 29%;
+
+    left: 79%;
+}
+
+
+.label-3 {
+
+    top: 61%;
+
+    left: 88%;
+}
+
+
+.label-4 {
+
+    top: 82%;
+
+    left: 68%;
+}
+
+
+.label-5 {
+
+    top: 88%;
+
+    left: 34%;
+}
+
+
+.label-6 {
+
+    top: 68%;
+
+    left: 13%;
+}
+
+
+.label-7 {
+
+    top: 35%;
+
+    left: 12%;
+}
+
+
+.label-8 {
+
+    top: 16%;
+
+    left: 27%;
+}
+
+
+/* =========================================
+   CENTRO RULETA
+========================================= */
+
+.wheel-center {
+
+    width: 65px;
+
+    height: 65px;
+
+    border-radius: 50%;
+
+    background: #ffffff;
+
+    position: absolute;
+
+    top: 50%;
+
+    left: 50%;
+
+    transform: translate(-50%, -50%);
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    font-size: 14px;
+
+    font-weight: 800;
+
+    color: #8069e8;
+
+    box-shadow:
+        0 4px 15px rgba(0, 0, 0, .14);
+
+    z-index: 2;
+}
+
+
+/* =========================================
+   BOTÓN RULETA
+========================================= */
+
+.spin-button {
+
+    width: 100%;
+
+    margin-top: 17px;
+
+    padding: 13px;
+
+    border: none;
+
+    border-radius: 13px;
+
+    background: #8069e8;
+
+    color: #ffffff;
+
+    font-weight: 800;
+
+    font-size: 14px;
+
+    cursor: pointer;
+}
+
+
+.spin-button:active {
+
+    transform: scale(.98);
+}
+
+
+/* =========================================
+   FLASHCARD
+========================================= */
+
+.card-section {
+
+    width: 100%;
+}
+
+
+.flashcard {
+
+    width: 100%;
+
+    height: 385px;
+
+    position: relative;
+
+    perspective: 1200px;
+
+    cursor: pointer;
+}
+
+
+.card-face {
+
+    position: absolute;
+
+    width: 100%;
+
+    height: 100%;
+
+    padding: 23px;
+
+    border-radius: 22px;
+
+    background: #ffffff;
+
+    border: 1px solid #e4dfd8;
+
+    box-shadow:
+        0 12px 30px rgba(50, 40, 20, .08);
+
+    backface-visibility: hidden;
+
+    transition: transform .6s;
+
+    display: flex;
+
+    flex-direction: column;
+
+    justify-content: space-between;
+}
+
+
+.card-back {
+
+    transform: rotateY(180deg);
+
+    background: #fcfaff;
+}
+
+
+.flashcard.flipped .card-front {
+
+    transform: rotateY(180deg);
+}
+
+
+.flashcard.flipped .card-back {
+
+    transform: rotateY(360deg);
+}
+
+
+/* =========================================
+   PARTE SUPERIOR
+========================================= */
+
+.card-top {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 8px;
+
+    font-size: 8px;
+
+    font-weight: 800;
+
+    color: #8a857f;
+
+    letter-spacing: .05em;
+}
+
+
+.card-top span:first-child {
+
+    background: #eeeaff;
+
+    color: #7059dc;
+
+    padding: 6px 8px;
+
+    border-radius: 7px;
+}
+
+
+/* =========================================
+   CONTENIDO
+========================================= */
+
+.card-content p {
+
+    font-size: 9px;
+
+    color: #918c85;
+
+    font-weight: 800;
+
+    letter-spacing: 1px;
+
+    margin-bottom: 12px;
+}
+
+
+.card-content h2 {
+
+    font-size: 23px;
+
+    line-height: 1.25;
+
+    letter-spacing: -.5px;
+}
+
+
+#answer {
+
+    font-size: 16px;
+
+    line-height: 1.55;
+
+    color: #403d39;
+}
+
+
+.card-face small {
+
+    color: #8a857f;
+
+    font-size: 10px;
+
+    line-height: 1.4;
+}
+
+
+/* =========================================
+   BOTONES RESPUESTA
+========================================= */
+
+.card-actions {
+
+    display: flex;
+
+    gap: 8px;
+}
+
+
+.card-actions button {
+
+    flex: 1;
+
+    border: 1px solid #ddd8d1;
+
+    background: #ffffff;
+
+    padding: 11px 7px;
+
+    border-radius: 11px;
+
+    font-weight: 700;
+
+    font-size: 11px;
+
+    cursor: pointer;
+}
+
+
+#knownButton {
+
+    background: #e1f3e6;
+}
+
+
+#hardButton {
+
+    background: #fff0d0;
+}
+
+
+/* =========================================
+   CONTROLES
+========================================= */
+
+.card-controls {
+
+    display: flex;
+
+    gap: 8px;
+
+    margin-top: 9px;
+}
+
+
+.card-controls button {
+
+    flex: 1;
+
+    padding: 12px 7px;
+
+    border-radius: 12px;
+
+    border: 1px solid #ddd8d1;
+
+    background: #ffffff;
+
+    cursor: pointer;
+
+    font-weight: 700;
+
+    font-size: 11px;
+}
+
+
+/* =========================================
+   PROGRESO
+========================================= */
+
+.progress-container {
+
+    margin-top: 15px;
+}
+
+
+.progress-bar {
+
+    width: 100%;
+
+    height: 7px;
+
+    background: #e6e2dc;
+
+    border-radius: 20px;
+
+    overflow: hidden;
+}
+
+
+.progress {
+
+    height: 100%;
+
+    width: 0%;
+
+    background: #8069e8;
+
+    transition: width .3s;
+}
+
+
+.progress-text {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    margin-top: 7px;
+
+    color: #88827b;
+
+    font-size: 10px;
+}
+
+
+/* =========================================
+   TABLET / PANTALLAS GRANDES
+========================================= */
+
+@media (min-width: 600px) {
+
+    main {
+
+        max-width: 600px;
+
+        margin: auto;
+    }
+
+
+    .welcome {
+
+        text-align: center;
+    }
+
+
+    .roulette {
+
+        width: 240px;
+
+        height: 240px;
+    }
+
+
+    .flashcard {
+
+        height: 420px;
+    }
+
+}
