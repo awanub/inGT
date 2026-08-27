@@ -5,6 +5,29 @@
 let currentIndex = -1;
 let seenCards = new Set();
 let difficultCards = new Set();
+const cardImages = {
+    6: "pcr-etapas.png",
+    9: "primers.png",
+    15: "clonamiento.png",
+    19: "sticky-blunt.png",
+    24: "gateway.png",
+    25: "gibson.png",
+    26: "golden-gate.png",
+    28: "expresion.png",
+    33: "bl21.png",
+    34: "gal4.png",
+    36: "hybrid.png",
+    37: "tet.png",
+    48: "choque-termico.png",
+    50: "electroporacion.png",
+    52: "conjugacion.png",
+    54: "fagos.png",
+    55: "transduccion.png",
+    57: "hongos.png",
+    60: "agrobacterium.png",
+    61: "binario.png",
+    63: "biobalistica.png"
+};
 let currentCategory = "Todas";
 let rotation = 0;
 let spinning = false;
@@ -18,6 +41,7 @@ let difficultMode = false;
 const flashcard = document.getElementById("flashcard");
 const question = document.getElementById("question");
 const answer = document.getElementById("answer");
+const cardImage = document.getElementById("cardImage");
 const category = document.getElementById("cardCategory");
 
 const wheel = document.getElementById("wheel");
@@ -138,6 +162,16 @@ function showCard(index) {
 
     answer.textContent =
         selectedCard.answer;
+        const cardNumber = index + 1;
+
+if (cardImages[cardNumber]) {
+    cardImage.src = cardImages[cardNumber];
+    cardImage.alt = `Imagen explicativa de la tarjeta ${cardNumber}`;
+    cardImage.style.display = "block";
+} else {
+    cardImage.src = "";
+    cardImage.style.display = "none";
+}
 
 
     category.textContent =
