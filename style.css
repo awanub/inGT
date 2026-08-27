@@ -942,3 +942,193 @@ main {
     font-size: 17px;
     font-weight: 700;
 }
+/* =========================================
+   📱 AJUSTES PARA CELULAR
+========================================= */
+
+@media (max-width: 600px) {
+
+    .categories {
+        display: flex;
+        overflow-x: auto;
+        flex-wrap: nowrap;
+        gap: 10px;
+        padding-bottom: 8px;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .categories .category {
+        flex: 0 0 auto;
+        white-space: nowrap;
+    }
+
+}
+
+
+/* =========================================
+   ⚡ BOTÓN ÚLTIMO DEDO
+========================================= */
+
+.finger-game-button {
+    display: block !important;
+    width: 100% !important;
+    margin: 12px 0 !important;
+    padding: 15px !important;
+    border: none !important;
+    border-radius: 16px !important;
+    font-size: 17px !important;
+    font-weight: 700 !important;
+    cursor: pointer !important;
+}
+
+
+/* =========================================
+   ⚡ PANTALLA DEL JUEGO
+========================================= */
+
+.finger-game {
+    display: none !important;
+    position: fixed !important;
+    inset: 0 !important;
+    width: 100vw !important;
+    height: 100vh !important;
+    z-index: 99999 !important;
+    background: rgba(20, 20, 30, 0.96) !important;
+    align-items: center !important;
+    justify-content: center !important;
+    padding: 20px !important;
+    box-sizing: border-box !important;
+}
+
+.finger-game.active {
+    display: flex !important;
+}
+
+
+/* =========================================
+   CONTENEDOR
+========================================= */
+
+.finger-game-box {
+    width: 100% !important;
+    max-width: 430px !important;
+    text-align: center !important;
+    position: relative !important;
+    color: white !important;
+}
+
+
+/* =========================================
+   CERRAR
+========================================= */
+
+.close-finger-game {
+    position: absolute !important;
+    right: 0 !important;
+    top: -50px !important;
+    width: 40px !important;
+    height: 40px !important;
+    border: none !important;
+    background: transparent !important;
+    color: white !important;
+    font-size: 28px !important;
+    cursor: pointer !important;
+}
+
+
+/* =========================================
+   TÍTULO
+========================================= */
+
+#fingerGameTitle {
+    font-size: 30px !important;
+    font-weight: 800 !important;
+    margin-bottom: 12px !important;
+    color: white !important;
+}
+
+
+/* =========================================
+   MENSAJE
+========================================= */
+
+#fingerGameMessage {
+    font-size: 17px !important;
+    color: white !important;
+    margin: 0 0 20px 0 !important;
+}
+
+
+/* =========================================
+   ÁREA PARA LOS DOS DEDOS
+========================================= */
+
+#fingerArena {
+    position: relative !important;
+    width: 100% !important;
+    height: 430px !important;
+    border: 2px dashed rgba(255,255,255,0.45) !important;
+    border-radius: 30px !important;
+    background: rgba(255,255,255,0.06) !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    overflow: hidden !important;
+
+    touch-action: none !important;
+    user-select: none !important;
+    -webkit-user-select: none !important;
+}
+
+
+/* =========================================
+   CONTADOR
+========================================= */
+
+#fingerCount {
+    color: white !important;
+    font-size: 22px !important;
+    font-weight: 700 !important;
+    pointer-events: none !important;
+}
+
+
+/* =========================================
+   CÍRCULOS DE LOS DEDOS
+========================================= */
+
+.finger-dot {
+    position: absolute !important;
+    width: 80px !important;
+    height: 80px !important;
+    border-radius: 50% !important;
+
+    border: 4px solid white !important;
+
+    transform: translate(-50%, -50%) !important;
+
+    pointer-events: none !important;
+
+    background: rgba(255,255,255,0.25) !important;
+
+    box-shadow:
+        0 0 0 8px rgba(255,255,255,0.08),
+        0 0 25px rgba(255,255,255,0.3) !important;
+}
+
+
+/* =========================================
+   NUEVA RONDA
+========================================= */
+
+.new-finger-round {
+    display: none !important;
+    width: 100% !important;
+    margin-top: 18px !important;
+    padding: 15px !important;
+    border: none !important;
+    border-radius: 15px !important;
+    font-size: 17px !important;
+    font-weight: 700 !important;
+    cursor: pointer !important;
+}
