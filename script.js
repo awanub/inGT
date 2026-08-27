@@ -861,11 +861,7 @@ fingerArena.addEventListener("pointerdown", event => {
 dot.className = "finger-dot";
 const playerNumber = activeFingers.size;
 
-dot.innerHTML = `
-    <div class="finger-label">
-        👆 JUGADOR ${playerNumber}
-    </div>
-`;
+dot.textContent = `👆 JUGADOR ${playerNumber}`;
 
 const rect =
     fingerArena.getBoundingClientRect();
@@ -942,80 +938,156 @@ function chooseFingerLoser() {
         return;
     }
 
-
     fingerGameFinished = true;
 
+    const fingers = [...activeFingers.entries()];
 
-    const fingers =
-        [...activeFingers.entries()];
+    // Elegir aleatoriamente quién pierde
+    const loserPosition = Math.floor(Math.random() * 2);
 
+    // Marcar cada jugador
+    fingers.forEach((finger, index) => {
 
-    const loser =
-        fingers[
-            Math.floor(
-                Math.random() * fingers.length
-            )
-        ];
-
-
-    const loserDot =
-        fingerArena.querySelector(
-            `[data-pointer="${loser[0]}"]`
+        const dot = fingerArena.querySelector(
+            `[data-pointer="${finger[0]}"]`
         );
 
+        if (!dot) return;
 
-    if (loserDot) {
+        if (index === loserPosition) {
 
-        loserDot.style.transform =
-            "translate(-50%, -50%) scale(1.4)";
+            dot.textContent = `💀 JUGADOR ${index + 1} PIERDE`;
 
-    }
+            dot.classList.add("loser-dot");
 
+        } else {
 
-    fingerGameMessage.textContent =
-        "💀 ¡PERDISTE!";
+            dot.textContent = `✓ JUGADOR ${index + 1} SE SALVÓ`;
+
+            dot.classList.add("winner-dot");
+
+        }
+
+    });
+
+    // Mensaje
+    fingerGameMessage.innerHTML =
+        `💀 <strong>JUGADOR ${loserPosition + 1} PIERDE</strong>`;
 
     fingerCount.textContent =
         "Te toca responder";
 
 
-    newFingerRound.style.display =
+    // =====================================
+    // ELEGIR PREGUNTA
+    // =====================================
+
+    const availableCards = flashcards.filter(card => {
+
+        return (
+            currentCategory === "Todas" ||
+            card.category === currentCategory
+        );
+
+    });
+
+
+    if (availableCards.length === 0) {
+        return;
+    }
+
+
+    const randomCard =
+        availableCards[
+            Math.floor(
+                Math.random() * availableCards.length
+            )
+        ];
+
+
+    // =====================================
+    // CREAR FLASHCARD
+    // =====================================
+
+    let gameCard =
+        document.getElementById("fingerQuestionCard");
+
+
+    if (!gameCard) {
+
+        gameCard =
+            document.createElement("div");
+
+        gameCard.id =
+            "fingerQuestionCard";
+
+        fingerGame.querySelector(
+            ".finger-game-box"
+        ).appendChild(gameCard);
+
+    }
+
+
+    gameCard.innerHTML = `
+
+        <div class="finger-card-category">
+            ${randomCard.category}
+        </div>
+
+        <div class="finger-card-title">
+            🧬 RESPONDE ESTA PREGUNTA
+        </div>
+
+        <div class="finger-card-question">
+            ${randomCard.question}
+        </div>
+
+        <button
+            class="finger-show-answer"
+            id="fingerShowAnswer"
+        >
+            Ver respuesta
+        </button>
+
+        <div
+            class="finger-card-answer"
+            id="fingerCardAnswer"
+        >
+            ${randomCard.answer}
+        </div>
+
+    `;
+
+
+    gameCard.style.display =
         "block";
 
 
-    /* Elegir una pregunta */
+    const showAnswer =
+        document.getElementById(
+            "fingerShowAnswer"
+        );
 
-    const availableCards =
-        flashcards.filter(card => {
-
-            return (
-                currentCategory === "Todas" ||
-                card.category === currentCategory
-            );
-
-        });
+    const cardAnswer =
+        document.getElementById(
+            "fingerCardAnswer"
+        );
 
 
-    if (availableCards.length > 0) {
+    showAnswer.addEventListener(
+        "click",
+        () => {
 
-        const randomCard =
-            availableCards[
-                Math.floor(
-                    Math.random() *
-                    availableCards.length
-                )
-            ];
+            cardAnswer.classList.add("show");
+
+            showAnswer.style.display =
+                "none";
+
+        }
+    );
 
 
-        question.textContent =
-            randomCard.question;
-
-        answer.textContent =
-            randomCard.answer;
-
-        category.textContent =
-            randomCard.category;
-
-    }
+    newFingerRound.style.display =
+        "block";
 
 }
