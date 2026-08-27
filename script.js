@@ -1074,11 +1074,10 @@ function chooseFingerLoser() {
     */
 
     fingerGameMessage.innerHTML =
-        `💀 <strong>JUGADOR ${loserPlayer} PIERDE</strong>`;
+    `💀 <strong>TE TOCA RESPONDER, JUGADOR ${loserPlayer}</strong>`;
 
-
-    fingerCount.textContent =
-        "Te toca responder";
+fingerCount.textContent =
+    "Responde la siguiente pregunta 👇";
 
 
     /*
