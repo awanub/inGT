@@ -856,12 +856,19 @@ fingerArena.addEventListener("pointerdown", event => {
 
 
     const dot =
-        document.createElement("div");
+    document.createElement("div");
 
-    dot.className = "finger-dot";
+dot.className = "finger-dot";
+const playerNumber = activeFingers.size;
 
-    const rect =
-        fingerArena.getBoundingClientRect();
+dot.innerHTML = `
+    <div class="finger-label">
+        👆 JUGADOR ${playerNumber}
+    </div>
+`;
+
+const rect =
+    fingerArena.getBoundingClientRect();
 
     dot.style.left =
         `${event.clientX - rect.left}px`;
