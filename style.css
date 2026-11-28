@@ -58,7 +58,6 @@ button:focus-visible {
     display: none !important;
 }
 
-
 /* =========================================
    ENCABEZADO
 ========================================= */
@@ -115,7 +114,7 @@ button:focus-visible {
     border: 1px solid var(--line);
     border-radius: 13px;
 
-    background: white;
+    background: var(--white);
     color: var(--purple);
 
     font-size: 23px;
@@ -126,7 +125,6 @@ button:focus-visible {
     background: var(--purple-light);
     transform: rotate(-25deg);
 }
-
 
 /* =========================================
    CONTENIDO PRINCIPAL
@@ -139,7 +137,6 @@ button:focus-visible {
     margin: 0 auto;
     padding: 48px 28px 75px;
 }
-
 
 /* =========================================
    BIENVENIDA
@@ -186,7 +183,6 @@ button:focus-visible {
     line-height: 1.7;
 }
 
-
 /* =========================================
    ESTADÍSTICAS
 ========================================= */
@@ -214,7 +210,6 @@ button:focus-visible {
     font-size: 11px;
 }
 
-
 /* =========================================
    DISTRIBUCIÓN GENERAL
 ========================================= */
@@ -226,7 +221,7 @@ button:focus-visible {
     align-items: start;
 }
 
-.side-panel,
+.panel-lateral,
 .main-panel {
     min-width: 0;
 
@@ -236,7 +231,6 @@ button:focus-visible {
 
     box-shadow: var(--shadow);
 }
-
 
 /* =========================================
    PANEL DE TEMAS
@@ -339,7 +333,6 @@ button:focus-visible {
     color: var(--orange);
 }
 
-
 /* =========================================
    PROGRESO POR TEMA
 ========================================= */
@@ -402,7 +395,6 @@ button:focus-visible {
     transition: width 0.3s ease;
 }
 
-
 /* =========================================
    PANEL DE ESTUDIO
 ========================================= */
@@ -410,7 +402,6 @@ button:focus-visible {
 .main-panel {
     padding: 23px 25px 20px;
 }
-
 
 /* =========================================
    BARRA SUPERIOR DE TARJETAS
@@ -445,7 +436,7 @@ button:focus-visible {
     border: 1px solid var(--line);
     border-radius: 10px;
 
-    background: white;
+    background: var(--white);
     color: var(--text);
 
     font-size: 11px;
@@ -459,7 +450,6 @@ button:focus-visible {
     background: var(--purple-soft);
     color: var(--purple-dark);
 }
-
 
 /* =========================================
    RULETA
@@ -517,7 +507,7 @@ button:focus-visible {
     display: grid;
     place-items: center;
 
-    border: 4px solid white;
+    border: 4px solid var(--white);
     border-radius: 50%;
 
     background: conic-gradient(
@@ -544,7 +534,7 @@ button:focus-visible {
     place-items: center;
 
     border-radius: 50%;
-    background: white;
+    background: var(--white);
 
     color: var(--purple-dark);
     font-size: 9px;
@@ -575,7 +565,7 @@ button:focus-visible {
     border-radius: 10px;
 
     background: var(--purple);
-    color: white;
+    color: var(--white);
 
     font-size: 11px;
     font-weight: 800;
@@ -596,7 +586,6 @@ button:focus-visible {
     cursor: wait;
     transform: none;
 }
-
 
 /* =========================================
    TARJETA DE ESTUDIO
@@ -651,7 +640,6 @@ button:focus-visible {
     color: var(--purple);
     font-weight: 800;
 }
-
 
 /* =========================================
    PREGUNTA Y RESPUESTA
@@ -718,7 +706,6 @@ button:focus-visible {
     }
 }
 
-
 /* =========================================
    PIE DE TARJETA
 ========================================= */
@@ -744,7 +731,7 @@ button:focus-visible {
     border-radius: 10px;
 
     background: var(--purple);
-    color: white;
+    color: var(--white);
 
     font-size: 11px;
     font-weight: 800;
@@ -756,7 +743,6 @@ button:focus-visible {
     background: var(--purple-dark);
     transform: translateY(-1px);
 }
-
 
 /* =========================================
    BOTONES DE EVALUACIÓN
@@ -790,12 +776,11 @@ button:focus-visible {
     color: var(--orange);
 }
 
-.known {
+.conocido {
     border: 1px solid #d8eddf;
     background: var(--green-bg);
     color: var(--green);
 }
-
 
 /* =========================================
    NAVEGACIÓN
@@ -817,7 +802,7 @@ button:focus-visible {
     border: 1px solid var(--line);
     border-radius: 12px;
 
-    background: white;
+    background: var(--white);
     color: var(--purple);
 
     font-size: 20px;
@@ -834,13 +819,12 @@ button:focus-visible {
 .nav-btn.next {
     border-color: var(--purple);
     background: var(--purple);
-    color: white;
+    color: var(--white);
 }
 
 .nav-btn.next:hover {
     background: var(--purple-dark);
 }
-
 
 /* =========================================
    BARRA DE PROGRESO
@@ -892,7 +876,6 @@ button:focus-visible {
     text-align: center;
 }
 
-
 /* =========================================
    MENSAJES EMERGENTES
 ========================================= */
@@ -911,11 +894,11 @@ button:focus-visible {
     transform: translate(-50%, 15px);
     opacity: 0;
 
-    border: 1px solid rgba(255,255,255,0.1);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     border-radius: 12px;
 
     background: #302d3c;
-    color: white;
+    color: var(--white);
 
     font-size: 12px;
     text-align: center;
@@ -929,13 +912,11 @@ button:focus-visible {
     transform: translate(-50%, 0);
 }
 
-
 /* =========================================
-   TABLETS
+   TABLETAS
 ========================================= */
 
 @media (max-width: 950px) {
-
     .wrap {
         padding: 35px 20px 60px;
     }
@@ -964,13 +945,11 @@ button:focus-visible {
     }
 }
 
-
 /* =========================================
    CELULARES
 ========================================= */
 
 @media (max-width: 700px) {
-
     .topbar {
         min-height: 68px;
         padding: 0 18px;
@@ -1132,13 +1111,11 @@ button:focus-visible {
     }
 }
 
-
 /* =========================================
    CELULARES PEQUEÑOS
 ========================================= */
 
 @media (max-width: 380px) {
-
     .hero h1 {
         font-size: 31px;
     }
