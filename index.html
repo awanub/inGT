@@ -1,336 +1,450 @@
+
 <!DOCTYPE html>
 <html lang="es">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f8f7f4">
+
     <title>inGT · Ingeniería Genética</title>
+
     <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-    <!-- ==============================
-         ENCABEZADO
-    =============================== -->
+    <!-- ENCABEZADO -->
 
-    <header class="navbar">
+    <header class="topbar">
 
-        <div class="logo">
-            in<span>GT</span>
+        <a class="brand" href="#">
+            in<span>G</span>T
+        </a>
+
+        <div class="top-title">
+            <small>MODO ESTUDIO</small>
+            <strong>Ingeniería Genética</strong>
         </div>
 
-        <div class="header-info">
-            Ingeniería Genética
-        </div>
+        <button
+            class="icon-btn"
+            id="resetProgress"
+            title="Reiniciar progreso"
+            aria-label="Reiniciar progreso">
+            ↻
+        </button>
 
     </header>
 
 
-    <!-- ==============================
-         CONTENIDO
-    =============================== -->
+    <!-- CONTENIDO PRINCIPAL -->
 
-    <main>
+    <main class="wrap">
 
-        <section class="welcome">
+        <section class="hero">
 
-            <p class="small-title">
-                PRIMERA PRUEBA
-            </p>
+            <div>
 
-            <h1>
-                Ingeniería Genética
-            </h1>
+                <p class="kicker">
+                    TU ESPACIO DE REPASO
+                </p>
 
-        </section>
+                <h1>
+                    Aprende. Recuerda.
+                    <em>Domina.</em>
+                </h1>
+
+                <p class="sub">
+                    Una plataforma para estudiar, practicar y medir
+                    tu progreso en Ingeniería Genética.
+                </p>
+
+            </div>
 
 
-        <!-- ==============================
-             CATEGORÍAS
-        =============================== -->
+            <!-- ESTADÍSTICAS -->
 
-        <section class="categories" id="categories">
+            <div class="stats">
 
-            <button class="category active" data-category="Todas">
-                Todas
-            </button>
+                <div>
+                    <b id="totalCards">0</b>
+                    <small>tarjetas</small>
+                </div>
 
-            <button class="category" data-category="PCR">
-                PCR
-            </button>
+                <div>
+                    <b id="knownCount">0</b>
+                    <small>dominadas</small>
+                </div>
 
-            <button class="category" data-category="Clonamiento">
-                Clonamiento
-            </button>
+                <div>
+                    <b id="difficultCount">0</b>
+                    <small>por reforzar</small>
+                </div>
 
-            <button class="category" data-category="Expresión">
-                Expresión
-            </button>
-
-            <button class="category" data-category="Transformación">
-                Transformación
-            </button>
-
-            <button class="category" data-category="Hongos">
-                Hongos
-            </button>
-
-            <button class="category" data-category="Plantas">
-                Plantas
-            </button>
-
-            <button class="category" data-category="Golden Rice">
-                Golden Rice
-            </button>
+            </div>
 
         </section>
 
 
-        <!-- ==============================
-             REPASAR DIFÍCILES
-        =============================== -->
+        <!-- PANEL DE ESTUDIO -->
 
-        <button
-            id="difficultButton"
-            class="difficult-mode"
-        >
-            ⭐ Repasar difíciles
-
-            <span id="difficultCount">
-                0
-            </span>
-
-        </button>
+        <section class="dashboard">
 
 
-        <!-- ==============================
-             ÁREA DE ESTUDIO
-        =============================== -->
+            <!-- BARRA LATERAL -->
 
-        <section class="study-area">
+            <aside class="side-panel">
+
+                <div class="panel-heading">
+                    TEMAS
+                    <span id="topicTotal">0</span>
+                </div>
 
 
-            <!-- ==============================
-                 RULETA
-            =============================== -->
+                <!-- TODAS LAS TARJETAS -->
 
-            <div class="roulette-section">
+                <button
+                    class="filter active"
+                    data-filter="all">
 
-                <div class="roulette">
+                    <span>✦</span>
 
-                    <div class="pointer">
-                        ▼
+                    Todas
+
+                    <b id="allCount">0</b>
+
+                </button>
+
+
+                <!-- CATEGORÍAS DINÁMICAS -->
+
+                <div
+                    id="topicFilters"
+                    class="topic-filters">
+                </div>
+
+
+                <!-- TARJETAS DIFÍCILES -->
+
+                <button
+                    class="filter difficult-filter"
+                    data-filter="difficult">
+
+                    <span>↻</span>
+
+                    Por reforzar
+
+                    <b id="sideDifficult">0</b>
+
+                </button>
+
+
+                <!-- PROGRESO POR TEMA -->
+
+                <div class="side-bottom">
+
+                    <strong>
+                        Tu avance por tema
+                    </strong>
+
+                    <div
+                        id="topicProgress"
+                        class="topic-progress">
                     </div>
 
-                    <div class="wheel" id="wheel">
+                </div>
 
-                        <div class="wheel-label label-1">
-                            PCR
-                        </div>
+            </aside>
 
-                        <div class="wheel-label label-2">
-                            Clonamiento
-                        </div>
 
-                        <div class="wheel-label label-3">
-                            Expresión
-                        </div>
+            <!-- ÁREA PRINCIPAL -->
 
-                        <div class="wheel-label label-4">
-                            Transformación
-                        </div>
+            <section class="main-panel">
 
-                        <div class="wheel-label label-5">
-                            Hongos
-                        </div>
 
-                        <div class="wheel-label label-6">
-                            Plantas
-                        </div>
+                <!-- CONTADOR Y CONTROLES -->
 
-                        <div class="wheel-label label-7">
-                            Golden Rice
-                        </div>
+                <div class="toolbar">
 
-                        <div class="wheel-label label-8">
-                            Aleatorio
-                        </div>
+                    <div>
 
-                        <div class="wheel-center">
-                            inGT
-                        </div>
+                        <p class="kicker">
+                            TARJETA ACTUAL
+                        </p>
+
+                        <strong id="counter">
+                            0 / 0
+                        </strong>
+
+                    </div>
+
+
+                    <div class="toolbar-buttons">
+
+                        <button
+                            class="soft-btn"
+                            id="shuffleButton">
+
+                            ⇄ Mezclar
+
+                        </button>
+
+                        <button
+                            class="soft-btn"
+                            id="randomButton">
+
+                            ⚄ Aleatoria
+
+                        </button>
 
                     </div>
 
                 </div>
 
 
-                <button
-                    id="spinButton"
-                    class="spin-button"
-                >
-                    🎡 Girar ruleta
-                </button>
+                <!-- RULETA DE TEMAS -->
 
-            </div>
+                <section class="roulette-box">
 
+                    <div class="roulette-copy">
 
-            <!-- ==============================
-                 FLASHCARD
-            =============================== -->
+                        <p class="kicker">
+                            ¿QUÉ ESTUDIAMOS HOY?
+                        </p>
 
-            <div class="card-section">
-
-                <div
-                    class="flashcard"
-                    id="flashcard"
-                >
-
-                    <!-- FRENTE -->
-
-                    <div class="card-face card-front">
-
-                        <div class="card-top">
-
-                            <span id="cardCategory">
-                                CONCEPTO
-                            </span>
-
-                            <span>
-                                TOCA PARA VOLTEAR
-                            </span>
-
-                        </div>
-
-
-                        <div class="card-content">
-
-                            <p>
-                                PREGUNTA
-                            </p>
-
-                            <h2 id="question">
-                                Gira la ruleta para comenzar
-                            </h2>
-
-                        </div>
-
+                        <strong>
+                            Elige un tema al azar
+                        </strong>
 
                         <small>
-                            Intenta responder antes de mirar
-                            la respuesta.
+                            La ruleta seleccionará una categoría
+                            para ti.
                         </small>
 
                     </div>
 
 
-                    <!-- REVERSO -->
+                    <div class="wheel-wrap">
 
-                    <div class="card-face card-back">
+                        <div class="pointer"></div>
 
-                        <div class="card-top">
+                        <div
+                            class="wheel"
+                            id="wheel">
 
-                            <span>
-                                RESPUESTA
-                            </span>
+                            <div class="wheel-center">
+                                inGT
+                            </div>
 
                         </div>
 
+                    </div>
 
-                        <div class="card-content">
 
-                            <!-- AQUÍ NO HAY TEXTO DE RELLENO -->
+                    <button
+                        class="spin-btn"
+                        id="spinButton">
+
+                        🎡 Girar ruleta
+
+                    </button>
+
+                </section>
+
+
+                <!-- TARJETA DE ESTUDIO -->
+
+                <article class="flashcard">
+
+
+                    <!-- ENCABEZADO DE TARJETA -->
+
+                    <div class="card-top">
+
+                        <span
+                            class="topic-pill"
+                            id="cardCategory">
+
+                            CONCEPTO
+
+                        </span>
+
+                        <span class="card-number">
+
+                            inGT /
+
+                            <b id="cardNumber">
+                                001
+                            </b>
+
+                        </span>
+
+                    </div>
+
+
+                    <!-- PREGUNTA Y RESPUESTA -->
+
+                    <div class="card-body">
+
+                        <p class="kicker">
+                            PREGUNTA
+                        </p>
+
+                        <h2 id="question">
+                            Cargando tarjetas...
+                        </h2>
+
+
+                        <!-- RESPUESTA OCULTA -->
+
+                        <div
+                            id="answerPanel"
+                            class="answer-panel"
+                            hidden>
+
+                            <div class="answer-label">
+                                RESPUESTA
+                            </div>
 
                             <p id="answer"></p>
 
-
-                            <!-- IMAGEN -->
-
-                            <img
-                                id="cardImage"
-                                class="card-image"
-                                src=""
-                                alt=""
-                            >
-
-                        </div>
-
-
-                        <div class="card-actions">
-
-                            <button id="knownButton">
-                                ✓ La sabía
-                            </button>
-
-                            <button id="hardButton">
-                                ★ Me cuesta
-                            </button>
-
                         </div>
 
                     </div>
 
+
+                    <!-- PIE DE TARJETA -->
+
+                    <div class="card-footer">
+
+                        <span id="cardHint">
+                            Piensa tu respuesta antes de revelarla
+                        </span>
+
+                        <button
+                            id="showAnswer"
+                            class="reveal-btn">
+
+                            Revelar respuesta ↓
+
+                        </button>
+
+                    </div>
+
+                </article>
+
+
+                <!-- EVALUACIÓN DE RESPUESTA -->
+
+                <div
+                    id="ratingRow"
+                    class="rating-row"
+                    hidden>
+
+                    <button
+                        id="hardButton"
+                        class="rate hard">
+
+                        ★ Me cuesta
+
+                    </button>
+
+                    <button
+                        id="knownButton"
+                        class="rate known">
+
+                        ✓ La sabía
+
+                    </button>
+
                 </div>
 
 
-                <!-- ==============================
-                     CONTROLES
-                =============================== -->
+                <!-- NAVEGACIÓN -->
 
-                <div class="card-controls">
+                <div class="navigation">
 
-                    <button id="previousButton">
-                        ← Anterior
+                    <button
+                        id="previousButton"
+                        class="nav-btn"
+                        aria-label="Tarjeta anterior">
+
+                        ←
+
                     </button>
 
-                    <button id="nextButton">
-                        Siguiente →
-                    </button>
 
-                </div>
+                    <!-- BARRA DE PROGRESO -->
+
+                    <div class="progress-area">
+
+                        <div>
+
+                            <span>
+                                Progreso general
+                            </span>
+
+                            <b id="progressText">
+                                0%
+                            </b>
+
+                        </div>
 
 
-                <!-- ==============================
-                     PROGRESO
-                =============================== -->
+                        <div class="track">
 
-                <div class="progress-container">
+                            <div
+                                id="progress"
+                                class="fill">
+                            </div>
 
-                    <div class="progress-bar">
-
-                        <div
-                            class="progress"
-                            id="progress"
-                        ></div>
+                        </div>
 
                     </div>
 
 
-                    <div class="progress-text">
+                    <button
+                        id="nextButton"
+                        class="nav-btn next"
+                        aria-label="Tarjeta siguiente">
 
-                        <span id="progressText">
-                            0 / 108
-                        </span>
+                        →
 
-                        <span id="difficultText">
-                            ★ 0 difíciles
-                        </span>
-
-                    </div>
+                    </button>
 
                 </div>
 
-            </div>
+
+                <!-- ATAJOS -->
+
+                <p class="keyboard">
+
+                    Atajos:
+                    ← anterior ·
+                    → siguiente ·
+                    Espacio revelar
+
+                </p>
+
+            </section>
 
         </section>
 
     </main>
 
 
-    <!-- ==============================
-         JAVASCRIPT
-    =============================== -->
+    <!-- NOTIFICACIONES -->
+
+    <div
+        id="toast"
+        class="toast"
+        role="status"
+        aria-live="polite">
+    </div>
+
+
+    <!-- ARCHIVOS JAVASCRIPT -->
 
     <script src="cards.js"></script>
     <script src="script.js"></script>
