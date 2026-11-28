@@ -1,4 +1,4 @@
-const flashcards = [
+window.flashcards = [
 
     // ==============================
     // PCR
